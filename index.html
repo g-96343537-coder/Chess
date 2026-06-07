@@ -17,7 +17,7 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             display: flex;
@@ -32,7 +32,7 @@
 
         h1 {
             margin-bottom: 5px;
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             color: #e07a5f;
             text-shadow: 2px 2px 0px #fff;
         }
@@ -41,13 +41,13 @@
             background-color: white;
             padding: 10px 25px;
             border-radius: 20px;
-            box-shadow: 0 8px 0px #ddd;
+            box-shadow: 0 6px 0px #ddd;
             margin-bottom: 20px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: bold;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             border: 3px solid var(--text-color);
         }
 
@@ -59,8 +59,8 @@
             border: 2px solid #5d576b;
         }
 
-        .turn-white { background-color: #fff; }
-        .turn-black { background-color: #000; }
+        .turn-white { background-color: #ffb7b2; } /* 粉色代表白方 */
+        .turn-black { background-color: #6096ba; } /* 蓝色代表黑方 */
 
         .game-container {
             display: flex;
@@ -72,11 +72,11 @@
         /* 棋盘样式 */
         .chessboard {
             display: grid;
-            grid-template-columns: repeat(8, 70px);
-            grid-template-rows: repeat(8, 70px);
+            grid-template-columns: repeat(8, 65px);
+            grid-template-rows: repeat(8, 65px);
             border: 12px solid #83c5be;
             border-radius: 15px;
-            box-shadow: 0 15px 0px #6096ba;
+            box-shadow: 0 12px 0px #6096ba;
             overflow: hidden;
             background-color: #fff;
         }
@@ -87,7 +87,7 @@
                 grid-template-rows: repeat(8, 42px);
                 border-width: 8px;
             }
-            .piece { font-size: 28px !important; }
+            .piece { font-size: 16px !important; border-width: 2px !important; }
         }
 
         .cell {
@@ -110,53 +110,61 @@
         
         .cell.valid-move::after {
             content: '';
-            width: 18px;
-            height: 18px;
-            background-color: rgba(255, 183, 178, 0.7);
+            width: 16px;
+            height: 16px;
+            background-color: rgba(255, 107, 107, 0.6);
             border-radius: 50%;
             position: absolute;
             pointer-events: none;
-            animation: pulse 1.5s infinite;
+            z-index: 5;
         }
         
         .cell.valid-move.has-piece::after {
-            width: 85%;
-            height: 85%;
-            border: 5px solid rgba(255, 107, 107, 0.6);
+            width: 80%;
+            height: 80%;
+            border: 4px solid rgba(255, 107, 107, 0.8);
             background: transparent;
-            border-radius: 15px;
+            border-radius: 50%;
         }
 
         .cell.check-warning {
             background-color: #ff6b6b !important;
-            animation: shake 0.5s ease-in-out;
+            animation: shake 0.5s ease-in-out infinite;
         }
 
-        /* 棋子样式 */
+        /* 纯文本糖果纽扣棋子样式（全平台100%显示） */
         .piece {
-            font-size: 45px;
+            font-size: 22px;
+            font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
-            height: 100%;
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            border: 3px solid #4a4e69;
+            box-sizing: border-box;
             z-index: 2;
             transition: transform 0.1s ease;
-            filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.15));
+            box-shadow: 0 4px 0px rgba(0,0,0,0.15);
         }
 
         .piece:hover {
             transform: scale(1.15) rotate(5deg);
         }
 
+        /* 粉色马卡龙 - 代替白棋 */
         .piece.white {
-            color: #ffffff;
-            -webkit-text-stroke: 2px #4a4e69;
+            background-color: #ffb7b2;
+            color: #fff;
+            text-shadow: 1px 1px 2px #4a4e69;
         }
 
+        /* 蓝色马卡龙 - 代替黑棋 */
         .piece.black {
-            color: #4a4e69;
-            -webkit-text-stroke: 1px #fff;
+            background-color: #6096ba;
+            color: #fff;
+            text-shadow: 1px 1px 2px #1d2d44;
         }
 
         /* 按钮与弹窗 */
@@ -207,27 +215,21 @@
         }
 
         .promote-btn {
-            font-size: 40px;
-            background: var(--board-light);
+            font-size: 20px;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
             border: 3px solid var(--text-color);
-            border-radius: 10px;
             cursor: pointer;
-            padding: 10px;
             transition: transform 0.2s;
         }
-        .promote-btn:hover { transform: scale(1.1); background: var(--highlight); }
-
-        /* 动画效果 */
-        @keyframes pulse {
-            0% { transform: scale(0.9); opacity: 0.6; }
-            50% { transform: scale(1.1); opacity: 1; }
-            100% { transform: scale(0.9); opacity: 0.6; }
-        }
+        .promote-btn:hover { transform: scale(1.1); }
 
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-5px); }
-            40%, 80% { transform: translateX(5px); }
+            20%, 60% { transform: translateX(-3px); }
+            40%, 80% { transform: translateX(3px); }
         }
     </style>
 </head>
@@ -237,7 +239,7 @@
     
     <div class="status-panel">
         <span id="turn-dot" class="turn-indicator turn-white"></span>
-        <span id="status-text">轮到白方（✨先手必胜鸭！）</span>
+        <span id="status-text">轮到粉方（✨先手必胜鸭！）</span>
     </div>
 
     <div class="game-container">
@@ -262,31 +264,28 @@
     </div>
 
     <script>
-        // 国际标准棋子映射（使用可爱圆润的Unicode符号）
+        // 用纯中文文本映射，确保全平台100%能够渲染，绝无空白
         const PIECES = {
-            'r': { symbol: '♜', type: 'rook' },   'n': { symbol: '♞', type: 'knight' },
-            'b': { symbol: '♝', type: 'bishop' }, 'q': { symbol: '♛', type: 'queen' },
-            'k': { symbol: '♚', type: 'king' },   'p': { symbol: '♟', type: 'pawn' },
-            'R': { symbol: '♜', type: 'rook' },   'N': { symbol: '♞', type: 'knight' },
-            'B': { symbol: '♝', type: 'bishop' }, 'Q': { symbol: '♛', type: 'queen' },
-            'K': { symbol: '♚', type: 'king' },   'P': { symbol: '♟', type: 'pawn' }
+            'r': { text: '车', type: 'rook' },   'n': { text: '马', type: 'knight' },
+            'b': { text: '象', type: 'bishop' }, 'q': { text: '后', type: 'queen' },
+            'k': { text: '王', type: 'king' },   'p': { text: '兵', type: 'pawn' },
+            'R': { text: '车', type: 'rook' },   'N': { text: '马', type: 'knight' },
+            'B': { text: '象', type: 'bishop' }, 'Q': { text: '后', type: 'queen' },
+            'K': { text: '王', type: 'king' },   'P': { text: '兵', type: 'pawn' }
         };
 
         let boardState = [];
-        let turn = 'w'; // 'w' 为白方, 'b' 为黑方
+        let turn = 'w'; // 'w' 为粉方, 'b' 为蓝方
         let selectedCell = null;
         let validMoves = [];
         
-        // 国际标准特殊规则记录器
-        let moveHistory = [];
         let castlingRights = { w: { kingSide: true, queenSide: true }, b: { kingSide: true, queenSide: true } };
-        let enPassantTarget = null; // 可被吃过路兵的位置
+        let enPassantTarget = null; 
 
         const boardEl = document.getElementById('board');
         const statusText = document.getElementById('status-text');
         const turnDot = document.getElementById('turn-dot');
 
-        // 初始化标准棋局
         function initGame() {
             boardState = [
                 ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
@@ -300,13 +299,11 @@
             validMoves = [];
             castlingRights = { w: { kingSide: true, queenSide: true }, b: { kingSide: true, queenSide: true } };
             enPassantTarget = null;
-            moveHistory = [];
             
             renderBoard();
             updateStatus();
         }
 
-        // 渲染棋盘
         function renderBoard() {
             boardEl.innerHTML = '';
             const kingInCheck = isKingInCheck(turn);
@@ -323,11 +320,10 @@
                     if (piece) {
                         const pieceEl = document.createElement('div');
                         pieceEl.className = `piece ${piece === piece.toUpperCase() ? 'white' : 'black'}`;
-                        pieceEl.innerHTML = PIECES[piece].symbol;
+                        pieceEl.innerText = PIECES[piece].text;
                         cell.appendChild(pieceEl);
                     }
 
-                    // 选中和高亮状态
                     if (selectedCell && selectedCell.row === r && selectedCell.col === c) {
                         cell.classList.add('selected');
                     }
@@ -335,7 +331,6 @@
                         cell.classList.add('valid-move');
                         if (piece) cell.classList.add('has-piece');
                     }
-                    // 王被将军警告
                     if (kingInCheck && kingPos && kingPos.r === r && kingPos.c === c) {
                         cell.classList.add('check-warning');
                     }
@@ -346,13 +341,11 @@
             }
         }
 
-        // 点击事件处理
         function handleCellClick(r, c) {
             const piece = boardState[r][c];
             const isOwnPiece = piece && (turn === 'w' ? piece === piece.toUpperCase() : piece === piece.toLowerCase());
 
             if (selectedCell) {
-                // 点击了合法的目的格
                 const move = validMoves.find(m => m.r === r && m.c === c);
                 if (move) {
                     executeMove(selectedCell.row, selectedCell.col, r, c, move.type);
@@ -371,7 +364,6 @@
             }
         }
 
-        // 获取不考虑被将军的“伪合法”走法
         function getPseudoLegalMoves(r, c, state) {
             const piece = state[r][c];
             if (!piece) return [];
@@ -383,16 +375,13 @@
 
             switch(type) {
                 case 'pawn':
-                    // 前进一格
                     if (r + dir >= 0 && r + dir < 8 && !state[r + dir][c]) {
                         moves.push({ r: r + dir, c: c, type: 'normal' });
-                        // 初始前进两格
                         const startRow = isWhite ? 6 : 1;
                         if (r === startRow && !state[r + 2 * dir][c]) {
                             moves.push({ r: r + 2 * dir, c: c, type: 'pawn-two' });
                         }
                     }
-                    // 斜前方吃子
                     for (let dc of [-1, 1]) {
                         let nc = c + dc;
                         let nr = r + dir;
@@ -401,7 +390,6 @@
                             if (target && (isWhite ? target === target.toLowerCase() : target === target.toUpperCase())) {
                                 moves.push({ r: nr, c: nc, type: 'normal' });
                             }
-                            // 吃过路兵规则检测
                             if (enPassantTarget && enPassantTarget.r === nr && enPassantTarget.c === nc) {
                                 moves.push({ r: nr, c: nc, type: 'en-passant' });
                             }
@@ -439,7 +427,7 @@
                                 if (isWhite ? target === target.toLowerCase() : target === target.toUpperCase()) {
                                     moves.push({ r: nr, c: nc, type: 'normal' });
                                 }
-                                break; // 被阻挡
+                                break;
                             }
                             nr += dr; nc += dc;
                         }
@@ -458,17 +446,14 @@
                         }
                     }
                     
-                    // 王车易位规则检测 (不可穿越被王攻击或正处于被攻击的格子)
                     const rights = castlingRights[turn];
                     const rank = isWhite ? 7 : 0;
                     if (r === rank && c === 4 && !isKingInCheck(turn)) {
-                        // 王翼（短易位）
                         if (rights.kingSide && !state[rank][5] && !state[rank][6]) {
                             if (!isSquareAttacked(rank, 5, turn, state) && !isSquareAttacked(rank, 6, turn, state)) {
                                 moves.push({ r: rank, c: 6, type: 'castle-king' });
                             }
                         }
-                        // 后翼（长易位）
                         if (rights.queenSide && !state[rank][3] && !state[rank][2] && !state[rank][1]) {
                             if (!isSquareAttacked(rank, 3, turn, state) && !isSquareAttacked(rank, 2, turn, state)) {
                                 moves.push({ r: rank, c: 2, type: 'castle-queen' });
@@ -480,7 +465,6 @@
             return moves;
         }
 
-        // 过滤导致自己被将军的走法，确保为真正的“合法走法”
         function getLegalMoves(r, c, state) {
             const pseudo = getPseudoLegalMoves(r, c, state);
             const legal = [];
@@ -488,7 +472,6 @@
             const color = piece === piece.toUpperCase() ? 'w' : 'b';
 
             for (let m of pseudo) {
-                // 模拟走法
                 let savedTarget = state[m.r][m.c];
                 let savedEp = enPassantTarget;
                 
@@ -502,12 +485,10 @@
                     state[epPawnRow][m.c] = null;
                 }
 
-                // 判断模拟后自己是否处于被将军状态
                 if (!isKingInCheck(color, state)) {
                     legal.push(m);
                 }
 
-                // 还原状态
                 state[r][c] = piece;
                 state[m.r][m.c] = savedTarget;
                 if (m.type === 'en-passant') {
@@ -517,19 +498,16 @@
             return legal;
         }
 
-        // 检查某格子是否正受到对手的攻击
         function isSquareAttacked(r, c, defendingColor, state) {
             const attackerColor = defendingColor === 'w' ? 'b' : 'w';
             for (let row = 0; row < 8; row++) {
                 for (let col = 0; col < 8; col++) {
                     const p = state[row][col];
                     if (p && (attackerColor === 'w' ? p === p.toUpperCase() : p === p.toLowerCase())) {
-                        // 特殊处理兵的普通前冲不具有攻击力，只计算其斜方吃子
                         if (PIECES[p].type === 'pawn') {
                             const dir = attackerColor === 'w' ? -1 : 1;
                             if (row + dir === r && (col - 1 === c || col + 1 === c)) return true;
                         } else {
-                            // 王的易位规则不能导致其穿过受攻击的格，为防止死循环，仅计算常规走法
                             const pseudo = getPseudoLegalMoves(row, col, state);
                             if (pseudo.some(m => m.r === r && m.c === c)) return true;
                         }
@@ -555,22 +533,18 @@
             return isSquareAttacked(kingPos.r, kingPos.c, color, state);
         }
 
-        // 执行一步棋的物理逻辑移动
         function executeMove(fromR, fromC, toR, toC, moveType) {
             const piece = boardState[fromR][fromC];
             const isWhite = piece === piece.toUpperCase();
             
-            // 记录下当前状态用于后续更新历史
             boardState[toR][toC] = piece;
             boardState[fromR][fromC] = null;
 
-            // 处理：吃过路兵
             if (moveType === 'en-passant') {
                 const epRow = isWhite ? toR + 1 : toR - 1;
                 boardState[epRow][toC] = null;
             }
 
-            // 处理：王车易位
             if (moveType === 'castle-king') {
                 const rook = boardState[toR][7];
                 boardState[toR][5] = rook;
@@ -581,7 +555,6 @@
                 boardState[toR][0] = null;
             }
 
-            // 更新王车易位权
             if (piece === 'K') castlingRights.w = { kingSide: false, queenSide: false };
             if (piece === 'k') castlingRights.b = { kingSide: false, queenSide: false };
             if (piece === 'R' && fromR === 7 && fromC === 7) castlingRights.w.kingSide = false;
@@ -589,23 +562,20 @@
             if (piece === 'r' && fromR === 0 && fromC === 7) castlingRights.b.kingSide = false;
             if (piece === 'r' && fromR === 0 && fromC === 0) castlingRights.b.queenSide = false;
 
-            // 设定/清除下一回合的过路兵目标
             if (moveType === 'pawn-two') {
                 enPassantTarget = { r: (fromR + toR) / 2, c: fromC };
             } else {
                 enPassantTarget = null;
             }
 
-            // 处理：兵的升变国际规则
             if (PIECES[piece].type === 'pawn' && (toR === 0 || toR === 7)) {
                 openPromotionModal(toR, toC, isWhite);
-                return; // 等待升变弹窗选择后才会继续切换回合
+                return;
             }
 
             completeTurn();
         }
 
-        // 升变弹窗控制
         function openPromotionModal(r, c, isWhite) {
             const modal = document.getElementById('promote-modal');
             const optionsEl = document.getElementById('promote-options');
@@ -614,9 +584,8 @@
             const choices = isWhite ? ['Q', 'R', 'B', 'N'] : ['q', 'r', 'b', 'n'];
             choices.forEach(ch => {
                 const btn = document.createElement('button');
-                btn.className = 'promote-btn';
-                btn.innerHTML = PIECES[ch].symbol;
-                btn.className += isWhite ? ' white' : ' black';
+                btn.className = `promote-btn ${isWhite ? 'white' : 'black'}`;
+                btn.innerText = PIECES[ch].text;
                 btn.onclick = () => {
                     boardState[r][c] = ch;
                     modal.style.display = 'none';
@@ -627,7 +596,6 @@
             modal.style.display = 'flex';
         }
 
-        // 完成本回合，交替控制权
         function completeTurn() {
             turn = turn === 'w' ? 'b' : 'w';
             selectedCell = null;
@@ -638,19 +606,17 @@
             checkGameEnd();
         }
 
-        // 状态面板文字提示
         function updateStatus() {
             turnDot.className = `turn-indicator turn-${turn === 'w' ? 'white' : 'black'}`;
             const isCheck = isKingInCheck(turn);
             
             if (turn === 'w') {
-                statusText.innerText = isCheck ? "🚨 白方被【将军】啦！快护驾！" : "轮到白方（✨ 冲鸭~）";
+                statusText.innerText = isCheck ? "🚨 粉方被【将军】啦！快护驾！" : "轮到粉方（✨ 冲鸭~）";
             } else {
-                statusText.innerText = isCheck ? "🚨 黑方被【将军】啦！小心哦！" : "轮到黑方（⭐ 思考中...）";
+                statusText.innerText = isCheck ? "🚨 蓝方被【将军】啦！小心哦！" : "轮到蓝方（⭐ 思考中...）";
             }
         }
 
-        // 胜负判定：王死棋/无子可动（逼和）
         function checkGameEnd() {
             let hasValidMove = false;
             
@@ -672,11 +638,9 @@
                 const winMessage = document.getElementById('win-message');
                 
                 if (isKingInCheck(turn)) {
-                    // 将死
-                    const winner = turn === 'w' ? '黑方大胜利！🖤' : '白方大胜利！🤍';
+                    const winner = turn === 'w' ? '蓝方大胜利！💙' : '粉方大胜利！💗';
                     winMessage.innerHTML = `🎉 绝杀了！<br><br>恭喜 ${winner} 摘得桂冠！✨`;
                 } else {
-                    // 逼和
                     winMessage.innerHTML = `🤝 居然是【逼和/无子可动】！<br><br>不分伯仲，你们都是天才棋手！`;
                 }
                 gameOverModal.style.display = 'flex';
@@ -688,7 +652,6 @@
             initGame();
         }
 
-        // 启动游戏！
         initGame();
     </script>
 </body>
